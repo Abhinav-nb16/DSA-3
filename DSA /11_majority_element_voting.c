@@ -1,45 +1,59 @@
 /*
-Question 10:
-Reverse an Array (Two-Pointer Pattern)
-Problem Statement: Given an array arr[] of size N, write a program to reverse the array so that the first element becomes the last element, the second element becomes the second to last, and so on. The modification must be done in-place.
+Find the Majority Element (Voting Pattern)
+Problem Statement: Given an array arr[] of size N, find the Majority Element. A majority element is defined as an element that appears more than N/2 times in the array. If no such element exists, return -1.
+
+Input Format:
+An integer N representing the size of the array.
+N integers representing the elements of the array.
+
+Output Format:
+Return a single integer representing the majority element, or -1 if it does not exist.
+
 Constraints:
-1 <= N <= 10^6
--10^9 <= arr[i] <= 10^9
+1 <= N <= 10^5
+-10^6 <= arr[i] <= 10^6
 */
 
 #include <stdio.h>
-#include <stdlib.h>
 
 int main() {
     int n;
-    if (scanf("%d", &n) != 1 || n < 1 || n > 1000000) {
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100000) {
         return 1;
     }
 
-    long long *arr = (long long *)malloc(n * sizeof(long long));
-    if (arr == NULL) {
-        return 1;
-    }
-
+    int arr[100000];
     for (int i = 0; i < n; i++) {
-        scanf("%lld", &arr[i]);
+        scanf("%d", &arr[i]);
     }
 
-    int left = 0;
-    int right = n - 1;
-    while (left < right) {
-        long long temp = arr[left];
-        arr[left] = arr[right];
-        arr[right] = temp;
-        left++;
-        right--;
+    int candidate = arr[0];
+    int count = 1;
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] == candidate) {
+            count++;
+        } else {
+            count--;
+            if (count == 0) {
+                candidate = arr[i];
+                count = 1;
+            }
+        }
     }
 
+    int freq = 0;
     for (int i = 0; i < n; i++) {
-        printf("%lld ", arr[i]);
+        if (arr[i] == candidate) {
+            freq++;
+        }
     }
-    printf("\n");
 
-    free(arr);
+    if (freq > n / 2) {
+        printf("%d\n", candidate);
+    } else {
+        printf("-1\n");
+    }
+
     return 0;
 }
